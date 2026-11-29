@@ -13,6 +13,7 @@ The overwhelmingly likely outcome of this project is **not** a proof. The goal i
 - [The problem](#the-problem)
 - [Why it is hard: the known barriers](#why-it-is-hard-the-known-barriers)
 - [How this repository works](#how-this-repository-works)
+- [How the multi-agent system works (diagram)](#how-the-multi-agent-system-works)
 - [Repository layout](#repository-layout)
 - [How to contribute](#how-to-contribute)
 - [Verification policy](#verification-policy)
@@ -76,6 +77,15 @@ The crowdsourced version of this protocol:
 - Maintainers (and reviewers) fold accepted explorations into `results/STRATEGY_REGISTER.md`.
 - The original two sessions that seeded this repository live in `results/exploration_log.md`.
 
+## How the multi-agent system works
+
+An orchestrator agent (Claude plus the skill) dispatches a literature and barrier checker, a computation agent and a strategy agent. A logger agent records every attempt before the next one starts, a synthesis step runs every 5 explorations, and a reviewer and maintainer move results up the verification tiers. A human stays in the loop throughout, giving guidance, encouragement, corrections, constraints, stop/escalate decisions and expert sign-off.
+
+![Multi-agent system with the human in the loop](docs/multi_agent_system_diagram_2026-11-28.png)
+
+- PNG (rendered above): [`docs/multi_agent_system_diagram_2026-11-28.png`](docs/multi_agent_system_diagram_2026-11-28.png)
+- LaTeX/TikZ source (plain text, edit and rebuild with `pdflatex`): [`docs/multi_agent_system_diagram_2026-11-28.tex`](docs/multi_agent_system_diagram_2026-11-28.tex)
+
 ## Repository layout
 
 ```
@@ -97,7 +107,8 @@ The crowdsourced version of this protocol:
 │   └── template/                  LaTeX template
 ├── docs/
 │   ├── barriers_checklist.md      Check any proposed approach against this
-│   └── reading_list.md            Starting literature (verify before citing)
+│   ├── reading_list.md            Starting literature (verify before citing)
+│   └── multi_agent_system_diagram_2026-11-28.{tex,png}   Multi-agent diagram
 └── .github/
     ├── ISSUE_TEMPLATE/
     └── PULL_REQUEST_TEMPLATE.md
@@ -201,4 +212,3 @@ AI assistants are welcome, with these rules:
 [Soumya Banerjee](https://sites.google.com/site/neelsoumya/)
 
 sb2333@cam.ac.uk
-

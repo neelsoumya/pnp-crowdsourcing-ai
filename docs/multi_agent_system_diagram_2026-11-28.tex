@@ -1,0 +1,132 @@
+% Multi-agent system for the P vs NP crowdsourcing project, with a human in the loop.
+% Compile:  pdflatex multi_agent_system_diagram_2026-11-28.tex   (needs TikZ only)
+% Plain-text LaTeX "image": every box, arrow and label below is ordinary text.
+\documentclass[tikz,border=8pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  >={Stealth[length=2.2mm]},
+  agent/.style={draw=blue!60!black, thick, rounded corners=3pt, fill=blue!8,
+                align=center, text width=3.5cm, minimum height=1.3cm},
+  orch/.style={agent, fill=blue!20, text width=4.4cm, minimum height=1.5cm},
+  store/.style={draw=black!60, thick, fill=black!6, align=center,
+                text width=3.5cm, minimum height=1.1cm},
+  human/.style={draw=orange!80!black, very thick, rounded corners=6pt,
+                fill=orange!12, align=center, text width=2.8cm},
+  fb/.style={draw=orange!80!black, thick, rounded corners=8pt, fill=orange!25,
+             align=center, text width=3.5cm, minimum height=1.0cm},
+  tier/.style={draw=green!40!black, thick, fill=green!10, align=center,
+               text width=2.6cm, minimum height=0.9cm},
+  flow/.style={->, thick, blue!50!black},
+  hflow/.style={->, very thick, orange!85!black, dashed},
+  rflow/.style={->, thick, black!60},
+  lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}
+]
+
+% ------------------------------------------------------------ top
+\node[agent, fill=black!5, text width=7cm] (task) at (2.5,11.8)
+  {\textbf{Task prompt}\\ \texttt{/long-horizon-math-investigator}\\ ``take a crack at P $\neq$ NP; relax the problem''};
+
+\node[orch] (orch) at (2.5,8)
+  {\textbf{Orchestrator agent} (Claude + skill)\\ reads log first, states plan, dispatches, enforces ``log before continuing''};
+
+% ------------------------------------------------------------ workers
+\node[agent] (lit)  at (-3,4.5)
+  {\textbf{Literature \& barrier checker}\\ relativization, natural proofs, algebrization; flags \emph{lit, unverified}};
+\node[agent] (comp) at (2.5,4.5)
+  {\textbf{Computation agent}\\ SAT circuit-size probes, formula DP, small-$n$ data};
+\node[agent] (reas) at (8,4.5)
+  {\textbf{Strategy agent}\\ proposes relaxations: monotone, few negations, magnification};
+
+% ------------------------------------------------------------ logger
+\node[agent, fill=blue!15, text width=5cm] (logger) at (2.5,1.5)
+  {\textbf{Logger agent}\\ failure constraint, what it rules out, surviving structure, artifacts in full};
+
+% ------------------------------------------------------------ stores
+\node[store] (s1) at (-3,-1.5) {\texttt{results/probes/}\\ scripts that made the numbers};
+\node[store] (s2) at (2.5,-1.5) {\texttt{results/relax\_PNP\_date.md}\\ append-only session log};
+\node[store] (s3) at (8,-1.5) {\texttt{STRATEGY\_REGISTER.md}\\ eliminated / constraints / reformulations};
+
+% ------------------------------------------------------------ synthesis
+\node[agent, fill=purple!10, draw=purple!60!black, text width=3.6cm] (syn) at (13.5,8)
+  {\textbf{Synthesis \& escalation}\\ every 5 explorations; stuck protocol; ``am I grinding?''};
+
+% ------------------------------------------------------------ verification
+\node[agent, fill=green!10, draw=green!40!black] (rev) at (2.5,-4.5)
+  {\textbf{Reviewer agent / 2nd contributor}\\ reruns scripts, checks citations and claimed scope};
+\node[agent, fill=green!10, draw=green!40!black, text width=3.6cm] (mnt) at (13.5,-4.5)
+  {\textbf{Maintainer}\\ folds accepted explorations into the register};
+
+\node[tier] (t0) at (-3,-7.5) {Tier 0\\ idea};
+\node[tier] (t1) at (1.0,-7.5) {Tier 1\\ logged};
+\node[tier] (t2) at (5.0,-7.5) {Tier 2\\ independently reproduced};
+\node[tier] (t3) at (9.0,-7.5) {Tier 3\\ formalized / expert-checked};
+\draw[->, thick, green!40!black] (t0) -- (t1);
+\draw[->, thick, green!40!black] (t1) -- (t2);
+\draw[->, thick, green!40!black] (t2) -- (t3);
+
+% ------------------------------------------------------------ human in the loop
+\node[human, minimum height=14cm] (hum) at (-12.5,2.5)
+  {\textbf{\large Human in the loop}\\[2mm] Soumya and contributors\\[3mm]
+   steers, encourages,\\ corrects, decides\\ when to stop\\[3mm]
+   \emph{accountable for every claim}};
+
+\node[fb] (f1) at (-8,9.5) {\textbf{Guidance}\\ ``Relax the problem a little''};
+\node[fb] (f2) at (-8,8.0) {\textbf{Encouragement}\\ ``Believe in yourself''};
+\node[fb] (f3) at (-8,6.5) {\textbf{Stop / escalate}\\ ``Diminishing returns? hand it off''};
+\node[fb] (f4) at (-8,4.5) {\textbf{Correction}\\ ``Verify this citation; rerun the script''};
+\node[fb] (f5) at (-8,1.5) {\textbf{Constraint}\\ ``Do not overwrite or delete any files''};
+\node[fb] (f6) at (-8,-4.5) {\textbf{Expert sign-off}\\ ``Checked the argument''};
+
+\foreach \i in {f1,f2,f3,f4,f5,f6}
+  \draw[orange!80!black, thick] (hum.east |- \i.west) -- (\i.west);
+
+% status back to human
+\node[fb, fill=white, draw=black!50, text width=3.5cm] (stat) at (-8,11.8)
+  {\textbf{Status \& questions}\\ results, failures, open questions};
+\draw[rflow] (orch.north west) to[out=110,in=0] (stat.east);
+\draw[rflow] (stat.west) -| (hum.north);
+
+% ------------------------------------------------------------ arrows: agents
+\draw[flow] (task) -- (orch);
+\draw[flow, <->] (orch.south) -- ++(0,-0.4) -| (lit.north);
+\draw[flow, <->] (orch.south) -- (comp.north);
+\draw[flow, <->] (orch.south) -- ++(0,-0.4) -| (reas.north);
+
+\draw[flow] (lit.south) |- ($(logger.north)+(-1.2,0.35)$) -- ($(logger.north)+(-1.2,0)$);
+\draw[flow] (comp.south) -- (logger.north);
+\draw[flow] (reas.south) |- ($(logger.north)+(1.2,0.35)$) -- ($(logger.north)+(1.2,0)$);
+
+\draw[flow] (logger.south) -- ++(0,-0.4) -| (s1.north);
+\draw[flow] (logger.south) -- (s2.north);
+\draw[flow] (logger.south) -- ++(0,-0.4) -| (s3.north);
+
+\draw[flow] (logger.east) -| (syn.south);
+\draw[flow] (syn.west) -- node[lab, above] {re-plan} (orch.east);
+
+\draw[rflow] (s2.south) -- node[lab, right] {reproduce} (rev.north);
+\draw[rflow] (rev.east) -- node[lab, above] {accept} (mnt.west);
+\draw[rflow, dashed] (mnt.north) to[bend right=10] (s3.south east);
+\draw[rflow] (rev.south) -- ++(0,-0.6) -| (t2.north);
+
+% ------------------------------------------------------------ human feedback arrows
+\draw[hflow] (f1.east) -- (orch.north west);
+\draw[hflow] (f2.east) -- (orch.west);
+\draw[hflow] (f3.east) -- (orch.south west);
+\draw[hflow] (f4.east) -- (lit.west);
+\draw[hflow] (f5.east) -- (logger.west);
+\draw[hflow] (f6.east) -- (rev.west);
+
+% ------------------------------------------------------------ legend
+\node[align=left, anchor=north west, draw=black!40, fill=white, inner sep=4pt] at (-6.2,-9.3)
+  {\textbf{Legend}\quad
+   {\color{blue!50!black}$\rightarrow$} agent work flow\quad
+   {\color{orange!85!black}$\rightarrow$ (dashed)} human feedback (guidance, encouragement, correction, constraint, sign-off)\quad
+   {\color{black!60}$\rightarrow$} reports and verification};
+
+\node[anchor=north, font=\small\bfseries] at (2.5,-10.6)
+  {How the P vs NP multi-agent investigation works, with the human steering every stage};
+\end{tikzpicture}
+\end{document}
