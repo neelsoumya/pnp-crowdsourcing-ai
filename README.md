@@ -20,7 +20,8 @@ The overwhelmingly likely outcome of this project is **not** a proof. The goal i
 - [Using AI assistants responsibly](#using-ai-assistants-responsibly)
 - [Current status](#current-status)
 - [Where to start](#where-to-start)
-- [Licensing and credit](#licensing-and-credit)
+- [How to cite](#how-to-cite)
+- [License](#license)
 
 ## The problem
 
@@ -93,7 +94,10 @@ An orchestrator agent (Claude plus the skill) dispatches a literature and barrie
 ├── README.md                      This file
 ├── CONTRIBUTING.md                Detailed contributor guide
 ├── CODE_OF_CONDUCT.md
-├── LICENSE
+├── LICENSE                        MIT (code)
+├── LICENSE-CC-BY-4.0              CC BY 4.0 (text, results, figures)
+├── LICENSING.md                   What is under which license, and how to attribute
+├── CITATION.cff                   Machine-readable citation metadata
 ├── skills/
 │   └── long-horizon-math-investigator/SKILL.md    The investigation protocol
 ├── prompts/                       Prompts used so far, plus reusable templates
@@ -200,11 +204,35 @@ AI assistants are welcome, with these rules:
 
 
 
-## Licensing and credit
+## How to cite
 
-- Code is under the MIT license (see `LICENSE`). Choose a license for text/results (for example CC BY 4.0); this is an open decision for the maintainers.
-- `skills/long-horizon-math-investigator/SKILL.md` was supplied with the Claude environment this project began in. 
-- Contributors are credited by handle in each exploration file and in manuscript author lists.
+This repository is meant to be cited. On GitHub, use the **"Cite this repository"** button (it reads [`CITATION.cff`](CITATION.cff)), or copy:
+
+```bibtex
+@software{banerjee_pnp_crowdsourcing,
+  author       = {Banerjee, Soumya and {Contributors to the P vs NP crowdsourcing project}},
+  title        = {Crowdsourcing {P} vs {NP}: an open, logged human-{AI} investigation},
+  year         = {2026},
+  url          = {https://github.com/neelsoumya/pnp-crowdsourcing-ai},
+  note         = {Cite the specific release or commit you used}
+}
+```
+
+Tips for academic use:
+
+- **Cite a specific release or commit**, not just the repository, so the exact logs and Strategy Register you relied on are recoverable. Once a release has been archived (for example on Zenodo), cite its DOI.
+- If you rely on a particular exploration, cite its file (`results/explorations/E-<handle>-<NNN>-<topic>.md`) and the **verification tier** it claims. Unverified material should be described as unverified.
+- Please do not cite this repository as evidence that P ≠ NP or P = NP has been established. It records attempts and what they rule out; see the [current status](#current-status).
+
+## License
+
+This project is open, with two licenses:
+
+- **Code** (`results/probes/`, `manuscript/template/`): [MIT](LICENSE).
+- **Text, results, figures, prompts and docs**: [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE-CC-BY-4.0). You may reuse and adapt them, including commercially, as long as you give attribution (which is what makes citation the norm).
+- `skills/long-horizon-math-investigator/SKILL.md` was supplied with the Claude environment this project began in and is **not** relicensed here; its original terms apply.
+
+Full details, a suggested attribution line, and the position on AI-generated material are in [LICENSING.md](LICENSING.md). Contributors are credited by handle in each exploration file and in manuscript author lists.
 
 
 ## Contact

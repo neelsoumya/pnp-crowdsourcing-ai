@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this repository (its code, logs, figures or results) in academic work, please cite it using the metadata below."
+title: "Crowdsourcing P vs NP: an open, logged human-AI investigation"
+type: software
+authors:
+  - family-names: Banerjee
+    given-names: Soumya
+    email: sb2333@cam.ac.uk
+    website: "https://sites.google.com/site/neelsoumya/"
+  - name: "Contributors to the P vs NP crowdsourcing project"
+repository-code: "https://github.com/neelsoumya/pnp-crowdsourcing-ai"
+url: "https://github.com/neelsoumya/pnp-crowdsourcing-ai"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  An open, public, crowdsourced attempt to make progress on P versus NP using human
+  researchers and AI assistants under a strict logging and verification discipline.
+  The repository contains logged explorations (including failed attempts), a Strategy
+  Register of eliminated approach classes, reproducible computational probes, and
+  figures. It is a map of what has been tried and ruled out; it does not contain a
+  proof of P versus NP. Code is MIT-licensed; text, results and figures are CC BY 4.0.
+keywords:
+  - P versus NP
+  - computational complexity
+  - circuit lower bounds
+  - complexity barriers
+  - AI-assisted mathematics
+  - negative results
+  - crowdsourcing
+# Before the first release, set `version` and `date-released`, and after archiving the
+# release on Zenodo add: doi: 10.5281/zenodo.XXXXXXX

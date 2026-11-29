@@ -29,6 +29,12 @@ If the Strategy Register has not changed after 5 merged explorations, a maintain
 ## Manuscripts
 See `manuscript/README.md`. Only reviewed (Tier 2+) material goes into manuscripts.
 
+## Licensing of contributions
+By opening a pull request you agree that your contribution is released under the license for its type: **MIT** for code (`results/probes/`, `manuscript/template/`) and **CC BY 4.0** for everything else (explorations, logs, prompts, docs, figures, manuscripts). You confirm that you wrote it or have the right to submit it, and that AI assistance is disclosed in the **Contributor and tools** header. See [LICENSING.md](LICENSING.md). Do not submit material you do not have the right to relicense (for example text copied from papers or third-party code).
+
+## Citing this project and giving credit
+Contributors are credited by handle in each exploration file. When you use the repository in academic work, cite it as described in the README ("How to cite" and `CITATION.cff`), preferably a specific release or commit. If you add yourself or an ORCID to be credited, put it in your exploration file header; maintainers will add substantial contributors to `CITATION.cff` at release time.
+
 ## Running the existing probe
 ```
 python3 results/probes/formula_size_probe.py 3
